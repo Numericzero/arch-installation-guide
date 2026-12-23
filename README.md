@@ -1,3 +1,5 @@
+<h1 align="center">Arch Linux Installation Guide</h1>
+
 > [!NOTE]  
 > This guide was created based on personal installations of Arch Linux.
 > Following this guide will result in an Arch Linux installation as preferred by me.
