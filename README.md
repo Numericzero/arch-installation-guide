@@ -1,3 +1,5 @@
+<img src="./archlinux-logo.svg" alt="Arch Linux logo">
+
 <h1 align="center">Arch Linux Installation Guide</h1>
 
 > [!NOTE]  
