@@ -22,3 +22,6 @@ Before you begin, a basic understanding of the Linux terminal is recommended as 
 > This guide was created based on personal installations of Arch Linux.
 > Following this guide will result in an Arch Linux installation as preferred by me.
 > It is encouraged to customize your own installation as needed.
+
+<h2 align="center">Section 1: Pre-installation</h2>
+
