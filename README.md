@@ -40,3 +40,7 @@ If you are using a keyboard with a US layout you can skip this step as the defau
 # localectl status
 ```
 
+> [!NOTE]  
+> The pound sign (#) in the code block indicates that the command should be run with root privileges.
+> By default, the Arch Linux live installation is logged in as 'root' so no additional steps are necessary.
+> In later commands you will see the usage of the dollar sign ($) which indicate the command is being run as a regular user.
