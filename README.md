@@ -8,6 +8,16 @@
     <em>How to install Arch Linux as a regular user</em>
 </div>
 
+### Getting Started
+
+Welcome to the Arch Linux installation guide.
+
+This guide was designed for regular users who want to install Arch Linux without having to navigate through pages of documentation. This guide aims to provide you with the step-by-step instructions to make the installation process as simple and straightforward as possible.
+
+As someone who has recently gone through the installation process myself, I understand that getting started can feel overwhelming. With this guide, newcomers to the Arch Linux distribution wil have a much smoother time installing and setting up the operating system for everyday home use.
+
+Before you begin, a basic understanding of the Linux terminal is recommended as the installation involves entering command-line instructions. This guide assumes you have already created a bootable installation media for the Arch Linux.
+
 > [!NOTE]  
 > This guide was created based on personal installations of Arch Linux.
 > Following this guide will result in an Arch Linux installation as preferred by me.
