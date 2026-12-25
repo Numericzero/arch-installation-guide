@@ -25,3 +25,10 @@ Before you begin, a basic understanding of the Linux terminal is recommended as 
 
 <h2 align="center">Section 1: Pre-installation</h2>
 
+Boot into the live installation environment. Additional help on how to boot into Arch Linux live installation medium can be found at the ArchWiki [linked here](https://wiki.archlinux.org/title/Installation_guide#Boot_the_live_environment).
+
+> [!NOTE]  
+> Arch Linux installation images do not support Secure Boot.
+> You will need to disable Secure Boot to boot the installation medium.
+> If desired, Secure Boot can be set up after completing the installation.
+
