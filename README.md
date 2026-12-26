@@ -69,9 +69,9 @@ List the names of all Wi-Fi devices on your system with the command:
 
 If the device or its corresponding adapter is turned off, turn it on:
 
-<pre><code lang="console">
+<pre lang="console">
 [iwd]# device <em>name</em> set-property Powered on
-</code></pre>
+</pre>
 
 <pre><code>
 [iwd]# adapter <em>adapter</em> set-property Powered on
