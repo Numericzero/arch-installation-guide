@@ -36,7 +36,7 @@ Boot into the live installation environment. Additional help on how to boot into
 
 If you are using a keyboard with a US layout you can skip this step as the default console keymap is US. To view the current keyboard configuration use:
 
-```console
+```
 # localectl status
 ```
 
@@ -47,7 +47,7 @@ If you are using a keyboard with a US layout you can skip this step as the defau
 
 For a list of all the available keymaps, use the command:
 
-```console
+```
 # localectl list-keymaps
 ```
 
@@ -55,7 +55,7 @@ The naming convention is somewhat arbitrary, but it is generally based on countr
 
 To set the keyboard layout, pass the keymap name to `loadkeys`. For example, to set a US keyboard layout:
 
-```console
+```
 # loadkeys us
 ```
 
@@ -72,7 +72,7 @@ In modern PCs which use UEFI, every program, whether it be the OS or utility sof
 
 To verify the boot mode, check the UEFI bitness:
 
-```console
+```
 # cat /sys/firmware/efi/fw_platform_size
 ```
 
