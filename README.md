@@ -63,7 +63,7 @@ If you are using WiFi, connect to the network by opening the interactive prompt 
 
 List the names of all Wi-Fi devices on your system with the command:
 
-```console
+```
 [iwd]# device list
 ```
 
@@ -73,6 +73,6 @@ If the device or its corresponding adapter is turned off, turn it on:
 [iwd]# device <i>name</i> set-property Powered on
 </pre>
 
-<pre lang="console">
+<pre>
 [iwd]# adapter <em>adapter</em> set-property Powered on
 </pre>
