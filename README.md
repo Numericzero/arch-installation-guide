@@ -44,3 +44,35 @@ If you are using a keyboard with a US layout you can skip this step as the defau
 > The pound sign (#) in the code block indicates that the command should be run with root privileges.
 > By default, the Arch Linux live installation is logged in as 'root' so no additional steps are necessary.
 > In later commands you will see the usage of the dollar sign ($) which indicate the command is being run as a regular user.
+
+### 3. Connect to the internet
+
+Make sure your network interface is listed and open using the command:
+
+```console
+# ip link
+```
+
+If you are using a physical connection, simply plug in the Ethernet cable.
+
+If you are using WiFi, connect to the network by opening the interactive prompt with the command:
+
+```console
+# iwctl
+```
+
+List the names of all Wi-Fi devices on your system with the command:
+
+```console
+[iwd]# device list
+```
+
+If the device or its corresponding adapter is turned off, turn it on:
+
+<pre><code lang="console">
+[iwd]# device <em>name</em> set-property Powered on
+</code></pre>
+
+<pre><code>
+[iwd]# adapter <em>adapter</em> set-property Powered on
+</code></pre>
