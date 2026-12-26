@@ -59,3 +59,24 @@ To set the keyboard layout, pass the keymap name to `loadkeys`. For example, to 
 # loadkeys us
 ```
 
+### 2. Verify the boot mode
+
+When you power on a PC the first thing that runs is the firmware, whether it be UEFI or BIOS. The firmware scans all attached devices in order to look for an operating system bootloader such as GRUB. The bootloader is what launches the kernel and eventually the operating system.
+
+In modern PCs which use UEFI, every program, whether it be the OS or utility software, is an EFI application corresponding to the UEFI firmware bitness. Firmware bitness describes the architecture those programs use, such as IA32 (32-bit) or x64 (64-bit). An x64 UEFI firmware does not include support for launching 32-bit EFI applications. Therefore, the EFI application must be compiled for that specific firmware processor bitness/architecture.
+
+> [!NOTE]  
+> You may be confused about how x64 UEFI firmware not supporting 32-bit applications.
+> This sentence strictly refers to firmware compatibility.
+> While 64-bit Linux and Windows operating systems include backwards compatibility and are able to run 32-bit applications, the firmware does not natively support 32-bit applications.
+
+To verify the boot mode, check the UEFI bitness:
+
+```console
+# cat /sys/firmware/efi/fw_platform_size
+```
+
+- If the command returns *64*, the system is booted in UEFI mode and has a 64-bit x64 UEFI.
+- If the command returns *32*, the system is booted in UEFI mode and has a 32-bit IA32 UEFI.
+- If it returns *No such file or directory*, the system may be booted in BIOS (or CSM) mode.
+
