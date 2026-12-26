@@ -32,3 +32,30 @@ Boot into the live installation environment. Additional help on how to boot into
 > You will need to disable Secure Boot to boot the installation medium.
 > If desired, Secure Boot can be set up after completing the installation.
 
+### 1. Set the console keyboard layout
+
+If you are using a keyboard with a US layout you can skip this step as the default console keymap is US. To view the current keyboard configuration use:
+
+```console
+# localectl status
+```
+
+> [!NOTE]  
+> The pound sign (#) in the code block indicates that the command should be run with root privileges.
+> By default, the Arch Linux live installation is logged in as 'root' so no additional steps are necessary.
+> In later commands you will see the usage of the dollar sign ($) which indicate the command is being run as a regular user.
+
+For a list of all the available keymaps, use the command:
+
+```console
+# localectl list-keymaps
+```
+
+The naming convention is somewhat arbitrary, but it is generally based on country codes, language codes, and unique keyboard layouts. Visit the ArchWiki [linked here](https://wiki.archlinux.org/title/Linux_console/Keyboard_configuration#Listing_keymaps) for how to find the keymap for your keyboard.
+
+To set the keyboard layout, pass the keymap name to `loadkeys`. For example, to set a US keyboard layout:
+
+```console
+# loadkeys us
+```
+
