@@ -32,7 +32,7 @@ Boot into the live installation environment. Additional help on how to boot into
 > You will need to disable Secure Boot to boot the installation medium.
 > If desired, Secure Boot can be set up after completing the installation.
 
-### 1. Set the console keyboard layout
+### 1. Set the keyboard layout
 
 If you are using a keyboard with a US layout you can skip this step as the default console keymap is US. To view the current keyboard configuration use:
 
