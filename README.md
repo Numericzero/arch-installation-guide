@@ -73,6 +73,6 @@ If the device or its corresponding adapter is turned off, turn it on:
 [iwd]# device <i>name</i> set-property Powered on
 </pre>
 
-<pre>
+<pre lang="console">
 [iwd]# adapter <em>adapter</em> set-property Powered on
 </pre>
