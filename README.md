@@ -80,3 +80,68 @@ To verify the boot mode, check the UEFI bitness:
 - If the command returns *32*, the system is booted in UEFI mode and has a 32-bit IA32 UEFI.
 - If it returns *No such file or directory*, the system may be booted in BIOS (or CSM) mode.
 
+### 3. Connect to the internet
+
+Make sure your network interface is listed and open using the command:
+
+```
+# ip link
+```
+
+If you are using a physical connection, simply plug in the Ethernet cable.
+
+If you are using WiFi, connect to the network by opening the interactive prompt with the command:
+
+```
+# iwctl
+```
+
+List the names of all Wi-Fi devices on your system with the command:
+
+```
+[iwd]# device list
+```
+
+If the device or its corresponding adapter is turned off, turn it on:
+
+<pre>
+[iwd]# device <em>name</em> set-property Powered on
+</pre>
+
+<pre>
+[iwd]# adapter <em>adapter</em> set-property Powered on
+</pre>
+
+Here and in the following commands, *name* and *adapter* refer to the device name and its corresponding adapter's name respectively.
+
+Next, scan for networks with the command:
+
+<pre>
+[iwd]# station <em>name</em> scan
+</pre>
+
+Afterwards, list all available networks:
+
+<pre>
+[iwd]# station <em>name</em> get-networks
+</pre>
+
+Finally, connect to a network:
+
+<pre>
+[iwd]# station <em>name</em> connect <em>SSID</em>
+</pre>
+
+Replace *SSID* with the name of the network.
+
+If the network is secured by a password you will be prompted to enter it.
+
+Once you have finished connecting to the network, exit the interactive prompt and test the connection with `ping`:
+
+<pre>
+[iwd]# quit
+</pre>
+
+```
+# ping -c 3 ping.archlinux.org
+```
