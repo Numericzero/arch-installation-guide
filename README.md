@@ -145,3 +145,14 @@ Once you have finished connecting to the network, exit the interactive prompt an
 ```
 # ping -c 3 ping.archlinux.org
 ```
+
+### 4. Update the system clock
+
+The live system needs accurate time to prevent package signature verification failures and TLS certificate errors.
+
+Use the following command to ensure the system clock is synchronized:
+
+```
+# timedatectl
+```
+
