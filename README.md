@@ -76,3 +76,26 @@ If the device or its corresponding adapter is turned off, turn it on:
 <pre>
 [iwd]# adapter <em>adapter</em> set-property Powered on
 </pre>
+
+### 5. Partition the disks
+
+To identify the names of the storage devices that need to be partitioned, use the command:
+
+```
+# fdisk -l
+```
+
+Typically, the disk to be partitioned will be named **/dev/sda**, **/dev/nvme0n1** or **/dev/mmcblk0**.
+
+> [!WARNING]  
+> **Results ending in *rom*, *loop* or *airootfs* should be ignored**.
+> These devices are either the bootable USB (or other media) that you inserted, the filesystem of the Arch Linux live environment itself being run in RAM or disk, or optical disk drives.
+> **mmcblk devices ending in *rpmb*, *boot0* and *boot1* should also be ignored**.
+> These devices are either eMMC’s Replay Protected Memory Block (RPMB) for sensitive data that needs protection against tampering, eMMC's boot partitions, or eMMC's backup boot partition.
+> **Partitioning these devices can severly impact your installation and may even ruin your PC**.
+
+For more information about each storage device, you can also use the command:
+
+```
+# lsblk
+```
