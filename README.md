@@ -156,3 +156,218 @@ Use the following command to ensure the system clock is synchronized:
 # timedatectl
 ```
 
+### 5. Partition the disks
+
+To identify the names of the storage devices that need to be partitioned, use the command:
+
+```
+# fdisk -l
+```
+
+Typically, the disk to be partitioned will be named **/dev/sda**, **/dev/nvme0n1** or **/dev/mmcblk0**.
+
+> [!WARNING]  
+> Results ending in *rom*, *loop* or *airootfs* should be ignored.
+> mmcblk\* devices ending in *rpmb*, *boot0* and *boot1* should also be ignored.
+> These devices are either the bootable USB (or other media) that you inserted, the filesystem of the Arch Linux live environment itself, optical disk drives, eMMC’s Replay Protected Memory Block (RPMB), eMMC's boot partitions, or eMMC's backup boot partition.
+> Partitioning the devices mentioned above can severly impact your installation and may even ruin your PC.
+
+For more information about each storage device, you can also use the command:
+
+```
+# lsblk
+```
+
+For the remainder of this step, I will use **/dev/nvme0n1** as the disk being partitioned.
+
+Use `fdisk` to modify the partition tables on the disk:
+
+```
+# fdisk /dev/nvme0n1
+```
+
+Create a new empty partition table for a system using UEFI firmware:
+
+> [!WARNING]  
+> Modern PCs tend to support UEFI, but, if you discovered the system is booted using BIOS from step 2, the command to create the partition table will be different.
+> Use the `help` command for a list of the commands and a brief decripton on what they do.
+
+```
+: g
+```
+
+> [!NOTE]  
+> The colon symbol (:) in the code block indicates that the commands are being entered in the fdisk command mode for the selected device (/dev/nvme0n1 in this case).
+
+> [!NOTE]  
+> If your system is booted using BIOS you do not need to create an EFI system partition.
+
+Create the EFI system partition:
+
+```
+: n
+```
+
+Set the EFI system partition number:
+
+```
+: 1
+```
+
+Set the first sector of the hard drive the EFI system partition will use:
+
+```
+: [PRESS ENTER]
+```
+
+> [!NOTE]  
+> Whenever you see the command `[PRESS ENTER]`, simply press the Enter key on the keyboard as we will be using the default value suggested by fdisk.
+
+Set the last sector of the hard drive the EFI system partition will use:
+
+```
+: +1G
+```
+
+> [!NOTE]  
+> The last sector will determine the size of the partition.
+> The EFI partition does not need to be very large and so we will keep the size of the partition to 1 GB.
+
+> [!NOTE]  
+> You may receive a notification to confirm removing the signature of the partition.
+> This warning means that there is an existing partition on the selected portion of the device and you will overwriting it.
+> You can go ahead and agree to remove the signature.
+
+Create the swap partition:
+
+```
+: n
+```
+
+Set the swap partition number:
+
+```
+: 2
+```
+
+Set the first sector of the hard drive the swap partition will use:
+
+```
+: [PRESS ENTER]
+```
+
+Set the last sector of the hard drive the swap partition will use:
+
+```
+: +4G
+```
+
+> [!NOTE]  
+> The swap partition is what Linux uses when the RAM is limited and the system needs a temporary location to move what is in the RAM to disk so as to create space.
+> Typically 4 GB of swap space is enough for a regular user.
+> However, if you decide that you will want to hibernate your PC, then it will need to be able to move the entire contents of the RAM to the swap space.
+> If you want to be able to properly hibernate your PC set the size of the swap partition to 1.5\*RAM size.
+> For example, if you have 16 GB of RAM, the swap partiton should be 1.5\*16 = 24 GB in size.
+> There are security concerns with hibernating your PC but the typical user will not really have to worry about it.
+
+Create the root partition:
+
+```
+: n
+```
+
+Set the root partition number:
+
+```
+: 3
+```
+
+Set the first sector of the hard drive the root partition will use:
+
+```
+: [PRESS ENTER]
+```
+
+Set the last sector of the hard drive the root partition will use:
+
+```
+: [PRESS ENTER]
+```
+
+> [!NOTE]  
+> The reason we press the Enter key for the last sector of the root partition is because we want to use the remaining disk space.
+
+Set the partition type for the EFI system partition:
+
+```
+: t
+```
+
+```
+: 1
+```
+
+```
+: uefi
+```
+
+Set the partition type for the swap partition:
+
+```
+: t
+```
+
+```
+: 2
+```
+
+```
+: swap
+```
+
+Set the partition type for the root partition:
+
+```
+: t
+```
+
+```
+: 3
+```
+
+```
+: linux
+```
+
+Verify the partition table with the command:
+
+```
+: p
+```
+
+The output of the command should look similar to the table below. You may have different values for the sectors and sizes.
+
+|Device          |Start      |End          |Sectors     |Size     |Type               |
+|----------------|----------:|------------:|-----------:|--------:|-------------------|
+|/dev/nvme0n1p1  |2048       |2099199      |2097152     |1G       |EFI System
+|/dev/nvme0n1p2  |2099200    |10487807     |8388608     |4G       |Linux swap
+|/dev/nvme0n1p3  |10487808   |1000214527   |989726720   |471.9G   |Linux root (x86-64)
+
+> [!WARNING]  
+> Make sure that the partition table for the device is correct and complete.
+> Once the disk is partitioned all the data on it will be erased.
+> The above partition table is an example of an installation where Arch Linux will be the only OS on a system with 512 GB of space.
+> If you plan to dual boot Arch Linux with Windows you will need to take the time plan a different partition layout.
+> Refer to the ArchWiki [linked here](https://wiki.archlinux.org/title/Dual_boot_with_Windows) for more information on how to dual boot Arch Linux with Windows.
+
+This is the point of no return. If all looks good to you, partition the disk using the command:
+
+```
+: w
+```
+
+Now that the disk has been partitioned, you can verify it using:
+
+```
+# lsblk
+```
