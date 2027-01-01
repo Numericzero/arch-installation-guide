@@ -178,7 +178,7 @@ For more information about each storage device, you can also use the command:
 # lsblk
 ```
 
-For the remainder of this step, I will use **/dev/nvme0n1** as the disk being partitioned.
+For the remainder of this guide, I will use **/dev/nvme0n1** as the disk being partitioned.
 
 Use `fdisk` to modify the partition tables on the disk:
 
@@ -370,4 +370,39 @@ Now that the disk has been partitioned, you can verify it using:
 
 ```
 # lsblk
+```
+
+### 6. Format the partitions
+
+Once the partitions have been created, each newly created partition must be formatted with an appropriate file system.
+
+In computing, a file system or filesystem controls how data is stored and retrieved. Without a file system, information placed in a storage medium would be one large body of data with no way to tell where one piece of information stops and the next begins. By separating the data into pieces and giving each piece a name, the information is easily isolated and identified. Taking its name from the way paper-based information systems are named, each group of data is called a "file". The structure and logic rules used to manage the groups of information and their names is called a "file system".
+
+Create an Ext4 file system on the root partition (/dev/nvme0n1p3), run:
+
+```
+# mkfs.ext4 /dev/nvme0n1p3
+```
+
+> [!NOTE]  
+> The ext4 file system is the most popular file system for the Linux OS.
+> It has support for very large disk sizes, upto 64 zettabytes or 1 billion terrabytes in size.
+> Furthermore, it supports large individual file sizes, upto 16 terabytes in size.
+> There are other file systems you can use depending on your needs, but, ext4 should suffice for the average user.
+> A list of available file systems can be found in the ArchWiki [linked here](https://wiki.archlinux.org/title/File_systems#Types_of_file_systems)
+
+> [!NOTE]  
+> If your partitions are named differently, use the name for you corresponding partition in the command.
+> If you forgot the name of your partitions, you can list them using the command `lsblk`.
+
+Initialize the swap partition with the command:
+
+```
+# mkswap /dev/nvme0n1p2
+```
+
+If you created an EFI system partition, format it to FAT32 using:
+
+```
+# mkfs.fat -F 32 /dev/nvme0n1p1
 ```
