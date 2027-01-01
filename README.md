@@ -406,3 +406,25 @@ If you created an EFI system partition, format it to FAT32 using:
 ```
 # mkfs.fat -F 32 /dev/nvme0n1p1
 ```
+
+### 7. Mount the partitions
+
+Mounting attaches a file system to a selected directory making the contents of the file system visible and accessible.
+
+To mount the root partition, use:
+
+```
+# mount /dev/nvme0n1p3 /mnt
+```
+
+For UEFI systems, mount the EFI system partition with the command:
+
+```
+# mount --mkdir /dev/nvme0n1p1 /mnt/boot
+```
+
+To mount and enable the swap partition, use:
+
+```
+# swapon /dev/nvme0n1p2
+```
