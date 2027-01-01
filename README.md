@@ -428,3 +428,6 @@ To mount and enable the swap partition, use:
 ```
 # swapon /dev/nvme0n1p2
 ```
+
+<h2 align="center">Section 2: Installation</h2>
+
